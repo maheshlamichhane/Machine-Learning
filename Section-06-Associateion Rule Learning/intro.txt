@@ -1,0 +1,369 @@
+Associate Rule Learning
+-> People who bought also bought ... That is what association rule learning will help us to figured out.
+-> In this part, you will understand and learn how to implement the following association rule learing models.
+
+i. Apriori
+ii. Eclat
+
+
+
+Apriori Algorithm – Association Rule Learning in Machine Learning
+Apriori is an unsupervised machine learning algorithm used in Association Rule Learning (ARL) to discover relationships, patterns, and associations between items in a dataset.
+
+In simple words, Apriori helps us discover which items frequently occur together and which items are likely to be associated with each other.
+
+For example:
+- Customers who purchase bread also frequently purchase butter.
+- People who watch Avengers may also watch Iron Man.
+- People who watch romantic movies may also watch romantic comedy movies.
+Apriori identifies these relationships by analyzing historical data.
+
+Let's understand this step by step, using a movie recommendation system as our main example.
+1. What is Association Rule Learning?
+Association Rule Learning is a machine learning technique that discovers relationships between different items in a dataset.
+
+It answers questions like:
+- Which products are frequently purchased together?
+- Which movies are frequently watched by the same users?
+- Which items are likely to be selected together?
+An association rule has the following structure:
+\[
+A \Rightarrow B
+\]
+
+It means:
+
+"If someone selects or interacts with item A, they are also likely to select or interact with item B."
+
+For example:
+\[
+Avengers \Rightarrow Iron\ Man
+\]
+
+This means users who watch Avengers also frequently watch Iron Man.
+
+Important: This is an association, not a guarantee or proof that watching Avengers causes someone to watch Iron Man.
+2. Movie recommendation system example
+Imagine you are developing a movie recommendation system similar to Netflix.
+
+You have collected movie-watching history from five users.
+
+Your dataset looks like this:
+User	Movies watched
+User 1	Avengers, Iron Man, Thor
+User 2	Avengers, Iron Man
+User 3	Avengers, Thor
+User 4	Iron Man, Thor
+User 5	Avengers, Iron Man, Thor
+
+Now, your objective is to discover relationships between movies.
+
+For example:
+
+If a new user watches Avengers, which other movies should we recommend?
+
+Apriori analyzes the historical watching patterns and identifies frequently occurring movie combinations.
+
+Let's see how it works.
+3. Important concepts in Apriori
+Before understanding the algorithm, we need to understand three important concepts:
+1. Support
+2. Confidence
+3. Lift
+These three measurements help us evaluate association rules.
+A. Support
+Support tells us how frequently an item or combination of items appears in the entire dataset.
+
+Formula:
+\[
+Support(A)=\frac{Transactions\ containing\ A}{Total\ Transactions}
+\]
+
+For example:
+
+We have five users.
+
+Avengers was watched by:
+- User 1
+- User 2
+- User 3
+- User 5
+Therefore:
+\[
+Support(Avengers)=\frac{4}{5}=0.8
+\]
+
+\[
+Support(Avengers)=80\%
+\]
+
+This means 80% of our users watched Avengers.
+
+Now consider the combination:
+
+Avengers and Iron Man.
+
+Both movies were watched by:
+- User 1
+- User 2
+- User 5
+Therefore:
+\[
+Support(Avengers,IronMan)=\frac{3}{5}
+\]
+
+\[
+=60\%
+\]
+
+This means 60% of users watched both movies.
+
+Remember: Support measures how frequently an item combination appears in the entire dataset.
+B. Confidence
+Confidence tells us how frequently B occurs among transactions that contain A.
+
+In simple words:
+
+If someone watches Avengers, what is the probability that they also watch Iron Man?
+
+Formula:
+\[
+Confidence(A\Rightarrow B)=
+\frac{Support(A,B)}{Support(A)}
+\]
+
+Using our example:
+- Avengers was watched by 4 users.
+- Both Avengers and Iron Man were watched by 3 users.
+Therefore:
+\[
+Confidence(Avengers\Rightarrow IronMan)
+=\frac{3}{4}
+\]
+
+\[
+=75\%
+\]
+
+This means 75% of users who watched Avengers also watched Iron Man.
+
+Important: Confidence is directional.
+
+Let's reverse the rule:
+\[
+IronMan\Rightarrow Avengers
+\]
+
+Iron Man was watched by 4 users, and 3 of them also watched Avengers.
+\[
+Confidence=\frac{3}{4}=75\%
+\]
+
+In this particular example, both directions have the same confidence. That is not always the case.
+C. Lift
+Lift tells us how strongly two items are associated compared with what we would expect if they were independent.
+
+This is important because sometimes an item is very popular, and many users watch it regardless of whether they watch another movie.
+
+Formula:
+\[
+Lift(A\Rightarrow B)=
+\frac{Confidence(A\Rightarrow B)}{Support(B)}
+\]
+
+Let's calculate:
+- Confidence (Avengers → Iron Man) = 75%.
+- Support (Iron Man) = 80%.
+Therefore:
+\[
+Lift=\frac{0.75}{0.80}
+\]
+
+\[
+Lift=0.9375
+\]
+
+How do we interpret this?
+Lift value	Meaning
+Lift = 1	No association beyond independence
+Lift greater than 1	Positive association
+Lift less than 1	Negative association
+
+Our lift is 0.9375, which indicates that watching Avengers is slightly negatively associated with watching Iron Man compared with the baseline rate of Iron Man viewing.
+
+This is an interesting result: confidence is 75%, but Iron Man's overall popularity is 80%. So Avengers viewers are actually slightly less likely than average to watch Iron Man.
+
+This demonstrates why we need Lift in addition to Confidence. A high confidence value alone does not necessarily mean a strong recommendation.
+4. What is the Apriori Principle?
+This is the most important concept behind the Apriori algorithm.
+
+The Apriori Principle states:
+
+If an itemset is frequent, all of its subsets must also be frequent. Conversely, if an itemset is not frequent, none of its supersets can be frequent.
+
+Let's understand this with our movie example.
+
+Suppose we have three movies:
+- Avengers (A)
+- Iron Man (I)
+- Thor (T)
+Consider this combination:
+\[
+\{Avengers, IronMan, Thor\}
+\]
+
+For this combination to be frequent, the following combinations must also be frequent:
+- Avengers
+- Iron Man
+- Thor
+- Avengers + Iron Man
+- Avengers + Thor
+- Iron Man + Thor
+Why?
+
+Because if very few users watched Avengers and Iron Man together, adding Thor cannot increase the number of users who watched all three movies.
+
+This principle helps Apriori avoid checking unnecessary combinations.
+Why is this important?
+Imagine you have 1,000 different movies.
+
+Creating every possible combination would be computationally expensive.
+
+Apriori reduces the search space by eliminating combinations that cannot possibly be frequent.
+5. How does the Apriori Algorithm work?
+Let's understand the complete algorithm using our five-user movie dataset.
+
+Our dataset:
+User	Movies watched
+U1	Avengers, Iron Man, Thor
+U2	Avengers, Iron Man
+U3	Avengers, Thor
+U4	Iron Man, Thor
+U5	Avengers, Iron Man, Thor
+
+Let's assume:
+- Minimum Support = 60%
+- Minimum Confidence = 70%
+These are thresholds we choose before running the algorithm.
+Step 1: Identify individual items (C1)
+First, identify all individual movies.
+
+These are called candidate 1-itemsets (C1).
+Movie	Support
+Avengers	80%
+Iron Man	80%
+Thor	80%
+
+All three movies satisfy our minimum support of 60%.
+
+Therefore, all three become frequent 1-itemsets (L1).
+Step 2: Generate pairs of items (C2)
+Now, generate combinations of two movies.
+
+These are called candidate 2-itemsets (C2).
+
+Possible combinations:
+1. Avengers + Iron Man
+2. Avengers + Thor
+3. Iron Man + Thor
+Calculate their support:
+Movie combination	Users who watched both	Support
+Avengers + Iron Man	3	60%
+Avengers + Thor	3	60%
+Iron Man + Thor	3	60%
+
+All combinations satisfy our minimum support of 60%.
+
+Therefore, all three become frequent 2-itemsets (L2).
+Step 3: Generate combinations of three items (C3)
+Now, we try to generate combinations of three movies.
+
+Possible combination:
+\[
+\{Avengers, IronMan, Thor\}
+\]
+
+Only User 1 and User 5 watched all three movies.
+
+Therefore:
+\[
+Support=\frac{2}{5}\times100
+\]
+
+\[
+Support=40\%
+\]
+
+Our minimum support is 60%.
+
+Since 40% is less than 60%, this combination is rejected.
+
+Therefore, there are no frequent 3-itemsets (L3).
+Step 4: Generate association rules
+Now that we have identified frequent itemsets, we generate association rules.
+
+For example:
+\[
+Avengers\Rightarrow IronMan
+\]
+
+\[
+IronMan\Rightarrow Avengers
+\]
+
+\[
+Avengers\Rightarrow Thor
+\]
+
+\[
+Thor\Rightarrow Avengers
+\]
+
+We calculate Confidence and Lift for these rules.
+
+For example:
+\[
+Confidence(Avengers\Rightarrow IronMan)=75\%
+\]
+
+Since 75% is greater than our minimum confidence of 70%, this rule passes the confidence threshold.
+
+However, as we calculated earlier:
+\[
+Lift=0.9375
+\]
+
+So, this rule does not show a positive association beyond Iron Man's baseline popularity.
+
+A practical recommendation system should consider Lift as well rather than blindly recommending every rule that passes the confidence threshold.
+6. Complete Apriori Algorithm – Step by Step
+Here is the overall algorithm:
+Apriori workflow
+1. Input transaction dataset
+
+   Collect historical movie-watching records from users.
+2. Set minimum support and confidence
+
+   For example, Support = 60%, Confidence = 70%.
+3. Generate candidate itemsets
+
+   Start with individual movies (C1).
+4. Calculate support
+
+   Find how frequently each candidate combination appears.
+5. Prune infrequent itemsets
+
+   Remove combinations that do not satisfy minimum support.
+6. Generate larger combinations
+
+   Combine frequent itemsets to generate C2, C3, and so on.
+7. Repeat until no more frequent itemsets exist.
+8. Generate association rules
+
+   Calculate Confidence and Lift and select useful rules.
+9. Make recommendations
+
+Recommend associated movies based on a user's viewing history.
+----------------------------------------------------------------------------------------------------------------
+
+
