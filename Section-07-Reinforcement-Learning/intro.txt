@@ -1,0 +1,341 @@
+Reinforcement Learning
+-> Reinforcement Learning is a powerful branch of Machine Learning. It is used to solve interacting problems
+where the data observed up to time t is considered to decide which action to take at time t+1. it is also used
+for artificial intelligence when training machines to perform tasks such as walking. Desired outcomes provide the
+AI with reward, undesired with punishment. Machines learn through trial and error.
+-> In this part, you will understand and learn how to implement the following Reinforcement Learning models.
+i. Upper Confidence Bound(UCB)
+ii. Thompson Sampling
+
+
+Multi-Armed Bandit Problem (MAB)
+The Multi-Armed Bandit (MAB) problem is a machine learning concept used to make the best decision when we have multiple choices, but we don't initially know which choice gives the best result.
+
+It is a type of Reinforcement Learning problem.
+
+Let's understand it with a simple example.
+1. Real-life example: Slot machines 🎰
+Imagine you enter a casino where there are 3 slot machines.
+
+
+Upper Confidence Bound (UCB) Algorithm
+The Upper Confidence Bound (UCB) algorithm is a popular strategy used to solve the Multi-Armed Bandit problem.
+
+It helps a machine learning algorithm decide which option to choose by considering two things:
+1. Reward: How much reward has an option provided so far?
+2. Uncertainty: How much information do we still need to learn about that option?
+The main idea of UCB is:
+
+Choose the option that has the highest potential reward, considering both its current performance and its uncertainty.
+
+Let's understand it step by step.
+1. Real-life example: Advertisement selection
+Imagine you own an online shopping website and have three advertisements.
+- Advertisement A
+- Advertisement B
+- Advertisement C
+You want to identify which advertisement generates the most clicks.
+
+Initially, you don't know which advertisement performs best.
+
+You show these advertisements to users and collect the results.
+
+Suppose you have the following data:
+Advertisement	Times shown	Clicks	Click rate
+A	100	20	20%
+B	100	40	40%
+C	10	6	60%
+
+Looking only at click rates, Advertisement C appears to be the best.
+
+But there is a problem!
+
+Advertisement C has only been shown 10 times, while A and B have been shown 100 times.
+
+Can we confidently say C is the best?
+
+Not necessarily!
+
+It might be performing well just by chance because we have very little data.
+
+This is where the UCB algorithm becomes useful.
+2. How does UCB solve this problem?
+UCB calculates a score for each advertisement.
+
+This score considers:
+- Average reward: How successful was the advertisement?
+- Confidence interval: How uncertain are we about its performance?
+The algorithm gives additional consideration to options that have not been explored sufficiently.
+
+The UCB formula is:
+\[
+UCB_i = \bar{x}_i +
+\sqrt{\frac{2\ln N}{n_i}}
+\]
+
+Where:
+Symbol	Meaning
+\(UCB_i\)	Upper Confidence Bound of option i
+\(\bar{x}_i\)	Average reward of option i
+\(N\)	Total number of selections across all options
+\(n_i\)	Number of times option i was selected
+\(\ln\)	Natural logarithm
+
+Let's understand each part.
+
+First part: Average reward
+\[
+\bar{x}_i = \frac{\text{Total rewards}}{\text{Number of selections}}
+\]
+
+This tells us how well an option has performed historically.
+
+Second part: Exploration bonus
+\[
+\sqrt{\frac{2\ln N}{n_i}}
+\]
+
+This measures the additional bonus given to an option because of uncertainty.
+
+Notice:
+- When \(n_i\) is small, the exploration bonus is large.
+- When \(n_i\) is large, the exploration bonus becomes smaller.
+Therefore, less-explored options get more opportunities.
+3. Step-by-step numerical example
+Suppose we have three advertisements:
+Advertisement	Average reward	Times selected
+A	0.20	100
+B	0.40	100
+C	0.60	10
+
+Total selections:
+\[
+N = 100+100+10 = 210
+\]
+
+Now calculate the UCB score for each advertisement.
+
+Advertisement A
+\[
+UCB_A = 0.20 + \sqrt{\frac{2\ln(210)}{100}}
+\]
+
+\[
+=0.20+\sqrt{\frac{10.70}{100}}
+\]
+
+\[
+=0.20+0.327
+\]
+
+\[
+\boxed{UCB_A=0.527}
+\]
+
+Advertisement B
+\[
+UCB_B = 0.40 + \sqrt{\frac{2\ln(210)}{100}}
+\]
+
+\[
+=0.40+0.327
+\]
+
+\[
+\boxed{UCB_B=0.727}
+\]
+
+Advertisement C
+\[
+UCB_C = 0.60 + \sqrt{\frac{2\ln(210)}{10}}
+\]
+
+\[
+=0.60+\sqrt{1.070}
+\]
+
+\[
+=0.60+1.034
+\]
+
+\[
+\boxed{UCB_C=1.634}
+\]
+
+Our results:
+Advertisement	Average reward	Exploration bonus	UCB score
+A	0.20	0.327	0.527
+B	0.40	0.327	0.727
+C	0.60	1.034	1.634
+
+Selected
+ Advertisement C has the highest UCB score.
+
+Therefore, the algorithm selects Advertisement C.
+
+Important: Even though Advertisement C has only 10 selections, its exploration bonus is high because we have less information about it.
+
+This is the main advantage of UCB.
+4. How does the UCB algorithm work?
+The general process is:
+1. Initialize all available options.
+2. Calculate the average reward for each option.
+3. Calculate the exploration bonus for each option.
+4. Calculate the UCB score.
+5. Select the option with the highest UCB score.
+6. Observe the reward.
+7. Update the selection count and average reward.
+8. Repeat the process.
+The algorithm continuously learns which option is most promising.
+
+
+
+
+Each machine gives you a different probability of winning.
+Machine	Probability of winning
+Machine A	20%
+Machine B	50%
+Machine C	80%
+
+But here is the problem:
+
+You don't know these winning probabilities initially.
+
+You have to play the machines to discover which one gives you the highest reward.
+
+For example:
+- You play Machine A → Lose.
+- You play Machine B → Win.
+- You play Machine C → Win.
+- You play Machine A again → Win.
+- You play Machine C again → Win.
+After playing multiple times, you start understanding which machine is more profitable.
+
+Your objective is to maximize your total reward by choosing the best machine over time.
+
+This is called the Multi-Armed Bandit Problem.
+2. Why is it called Multi-Armed Bandit?
+Let's break down the name.
+- Multi-Armed: Multiple slot machines are available. Each machine is considered an arm.
+- Bandit: A slot machine is traditionally called a one-armed bandit because it takes your money when you pull its lever.
+Therefore, multiple slot machines create a Multi-Armed Bandit problem.
+
+In machine learning, each arm represents an action or choice that can provide a reward.
+3. Two important concepts
+The Multi-Armed Bandit problem has two important concepts:
+A. Exploration
+Exploration means trying different available options to discover which option provides the highest reward.
+
+Example:
+
+You have three advertisement designs:
+- Advertisement A
+- Advertisement B
+- Advertisement C
+You don't know which advertisement attracts more customers.
+
+So, you show all three advertisements to different users and observe their responses.
+
+This process is called exploration.
+B. Exploitation
+Exploitation means selecting the option that you currently believe provides the highest reward.
+
+Example:
+
+After testing all three advertisements, you discover:
+Advertisement	Click-through rate
+A	10%
+B	25%
+C	15%
+
+Advertisement B currently performs the best.
+
+Therefore, you show Advertisement B to more users to maximize clicks.
+
+This is called exploitation.
+Exploration vs Exploitation
+Exploration
+
+Try different options to learn which one works best.
+
+
+Exploitation
+
+Choose the best-known option to maximize rewards.
+
+
+
+The main challenge is balancing exploration and exploitation.
+
+4. Example: Movie recommendation system
+Imagine you are developing a movie recommendation system like Netflix.
+
+You have three movies to recommend:
+Movie	Actual user interest (unknown initially)
+Movie A	20%
+Movie B	70%
+Movie C	40%
+
+You don't initially know which movie users prefer.
+
+Your system starts recommending movies.
+
+Step 1: Exploration
+
+The system recommends different movies to users.
+- User 1 receives Movie A.
+- User 2 receives Movie B.
+- User 3 receives Movie C.
+The system observes whether users click, watch, or skip the movies.
+
+Step 2: Calculate rewards
+
+Suppose watching a recommended movie counts as a reward of 1, while skipping it counts as 0.
+
+After several recommendations:
+Movie	Recommendations	Successful watches	Estimated reward
+A	10	2	20%
+B	10	7	70%
+C	10	4	40%
+
+Step 3: Exploitation
+
+The system discovers that Movie B has the highest estimated reward.
+
+Therefore, it recommends Movie B more frequently.
+
+Step 4: Continue exploration
+
+However, the system should not completely stop recommending A and C.
+
+Why?
+
+Because user preferences can change, and it might discover that another movie performs better for a particular group of users.
+
+This is the exploration-exploitation trade-off.
+5. How does the Multi-Armed Bandit algorithm work?
+The general algorithm works as follows:
+1. Initialize
+
+Identify available actions (arms).
+
+2. Select an action
+
+Choose an arm using an exploration-exploitation strategy.
+
+3. Receive reward
+
+Observe the result of the selected action.
+
+4. Update knowledge
+
+Update the estimated reward for that arm.
+
+Repeat until the stopping condition is reached.
+
+6. Popular Multi-Armed Bandit algorithms
+There are several strategies for balancing exploration and exploitation.
+Algorithm	Simple explanation
+Epsilon-Greedy	Usually chooses the best-known option, but sometimes explores randomly.
+Upper Confidence Bound (UCB)	Considers both estimated reward and uncertainty when selecting an option.
+Thompson Sampling	Uses probability distributions to select an option based on how promising it appears.
