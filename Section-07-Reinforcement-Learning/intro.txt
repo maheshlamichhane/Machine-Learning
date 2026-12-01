@@ -9,7 +9,8 @@ ii. Thompson Sampling
 
 
 Multi-Armed Bandit Problem (MAB)
-The Multi-Armed Bandit (MAB) problem is a machine learning concept used to make the best decision when we have multiple choices, but we don't initially know which choice gives the best result.
+The Multi-Armed Bandit (MAB) problem is a machine learning concept used to make the best decision when we have
+multiple choices, but we don't initially know which choice gives the best result.
 
 It is a type of Reinforcement Learning problem.
 
@@ -173,7 +174,8 @@ Selected
 
 Therefore, the algorithm selects Advertisement C.
 
-Important: Even though Advertisement C has only 10 selections, its exploration bonus is high because we have less information about it.
+Important: Even though Advertisement C has only 10 selections, its exploration bonus is high because we have
+less information about it.
 
 This is the main advantage of UCB.
 4. How does the UCB algorithm work?
@@ -217,7 +219,8 @@ This is called the Multi-Armed Bandit Problem.
 2. Why is it called Multi-Armed Bandit?
 Let's break down the name.
 - Multi-Armed: Multiple slot machines are available. Each machine is considered an arm.
-- Bandit: A slot machine is traditionally called a one-armed bandit because it takes your money when you pull its lever.
+- Bandit: A slot machine is traditionally called a one-armed bandit because it takes your money when you pull
+its lever.
 Therefore, multiple slot machines create a Multi-Armed Bandit problem.
 
 In machine learning, each arm represents an action or choice that can provide a reward.
@@ -310,7 +313,8 @@ However, the system should not completely stop recommending A and C.
 
 Why?
 
-Because user preferences can change, and it might discover that another movie performs better for a particular group of users.
+Because user preferences can change, and it might discover that another movie performs better for a particular
+group of users.
 
 This is the exploration-exploitation trade-off.
 5. How does the Multi-Armed Bandit algorithm work?
@@ -339,3 +343,111 @@ Algorithm	Simple explanation
 Epsilon-Greedy	Usually chooses the best-known option, but sometimes explores randomly.
 Upper Confidence Bound (UCB)	Considers both estimated reward and uncertainty when selecting an option.
 Thompson Sampling	Uses probability distributions to select an option based on how promising it appears.
+
+---------------------------------------------------------------------------------------------------------------
+Thompson Sampling Algorithm (Multi-Armed Bandit)
+Thompson Sampling is a probability-based algorithm used to solve the Multi-Armed Bandit Problem.
+
+It helps us decide which option to choose when we don't know beforehand which option will give us the best reward.
+
+The main idea is:
+Choose an option based on its probability of being the best, observe the result, and update your knowledge. Repeat this process.
+
+It balances two important concepts:
+- Exploration: Trying different options to learn which one performs best.
+- Exploitation: Choosing the option that is currently believed to be the best.
+1. Real-world example
+Imagine you own a website and want to find which advertisement gets the most clicks.
+
+You have three advertisements:
+- Ad A
+- Ad B
+- Ad C
+Initially, you don't know which advertisement performs best.
+
+You display these advertisements to users and observe whether they click or ignore them.
+
+Suppose the results are:
+Advertisement	Clicks	No clicks
+Ad A	8	12
+Ad B	12	8
+Ad C	5	15
+
+Which advertisement should you display next?
+
+Ad B has the highest number of clicks, but we shouldn't always select B. Maybe Ad C has potential, but we
+haven't explored it enough.
+
+This is where Thompson Sampling helps.
+2. How does Thompson Sampling work?
+Thompson Sampling uses a probability distribution called the Beta Distribution for binary outcomes
+(success or failure).
+
+For example:
+- Success = User clicks the advertisement.
+- Failure = User does not click the advertisement.
+For each advertisement, we maintain two values:
+- Alpha (α): Number of successes + 1.
+- Beta (β): Number of failures + 1.
+Why do we add 1?
+
+Because we start with a prior belief that every advertisement has a Beta(1,1) distribution, representing a
+uniform distribution.
+
+Let's calculate the values:
+Ad	Successes	Failures	Alpha	Beta
+A	8	12	9	13
+B	12	8	13	9
+C	5	15	6	16
+
+These values represent our current knowledge about each advertisement.
+3. Algorithm step by step
+Step 1: Initialize
+
+For every advertisement, initialize:
+\[
+\alpha = 1,\quad \beta = 1
+\]
+
+Step 2: Generate random samples
+
+For each advertisement, generate a random number from its Beta distribution.
+\[
+\theta_A \sim Beta(\alpha_A,\beta_A)
+\]
+
+\[
+\theta_B \sim Beta(\alpha_B,\beta_B)
+\]
+
+\[
+\theta_C \sim Beta(\alpha_C,\beta_C)
+\]
+
+Here, θ represents a sampled estimate of the advertisement's conversion probability.
+
+Step 3: Select the highest sample
+
+Suppose the random samples are:
+Advertisement	Random sample
+A	0.45
+B	0.72
+C	0.61
+
+We select Ad B because it has the highest sampled value.
+
+Step 4: Observe the result
+
+Suppose the user clicks Ad B.
+
+This is a success.
+
+We update:
+\[
+\alpha_B = \alpha_B + 1
+\]
+
+If the user doesn't click, we update:
+\[
+\beta_B = \beta_B + 1
+\]
