@@ -1,0 +1,328 @@
+Natural Language Processing (NLP)
+Natural Language Processing (NLP) is a branch of Artificial Intelligence (AI) that enables computers to
+understand, interpret, process, and generate human languages.
+
+In simple words:
+
+NLP helps computers understand the language that humans speak or write, such as English, Nepali, Hindi, etc.
+
+For example:
+- When you ask ChatGPT a question, it uses NLP to understand your question.
+- When Google Translate translates English into Nepali, it uses NLP.
+- When Siri understands your voice command, it uses NLP.
+- When Gmail detects spam emails, it uses NLP techniques.
+
+2. How does NLP work?
+Let's understand NLP using a simple example.
+
+Suppose you enter this sentence:
+
+"I love machine learning."
+
+A computer doesn't naturally understand this sentence like a human does. It needs to process the text into a
+format that a machine learning model can understand.
+
+Generally, NLP involves the following steps:
+Input Text
+
+"I love machine learning."
+
+1. Text Preprocessing
+
+Remove unnecessary characters and clean the text.
+
+2. Tokenization
+
+Split the sentence into individual words.
+
+3. Text Representation
+
+Convert words into numerical representations.
+
+4. Machine Learning Model
+
+Analyze the numerical data and learn patterns.
+
+5. Output
+
+The model produces a prediction or response.
+
+
+Here's what we will learn:
+i. Types of natural language processing
+ii. Classical vs Deep Learning Models
+iii. Bag-Of-Words
+
+Note: we will not talk about Seq2Seq or chatbots.
+
+
+
+
+Types Of Natural Language Processing:
+
+Bag of Words (BoW) in Natural Language Processing:
+
+Bag of Words (BoW) is a text representation technique used in Natural Language Processing (NLP) to convert
+text into numerical data so that Machine Learning algorithms can process it.
+
+In simple words:
+
+Bag of Words converts sentences into numbers by counting how many times each word appears in the text.
+
+It is called Bag of Words because it considers the words and their frequencies but ignores the grammar and the
+order in which the words appear.
+
+Let's understand it step by step.
+1. Why do we need Bag of Words?
+Suppose you are developing a movie review classification application.
+
+Users submit reviews:
+- Review 1: "I love this movie"
+- Review 2: "I hate this movie"
+- Review 3: "I love this film"
+You want to train a Machine Learning model to identify whether a review is positive or negative.
+
+But there is a problem.
+
+Machine Learning algorithms such as:
+- Logistic Regression
+- Naive Bayes
+- SVM
+- Random Forest
+Generally require numerical input rather than raw text.
+
+Therefore, we need to convert text into numbers.
+
+This is where Bag of Words comes in.
+2. How does Bag of Words work?
+Let's take three sentences.
+Our dataset
+Sentence 1: I love machine learning
+Sentence 2: I love Python
+Sentence 3: Python is powerful
+
+Step 1: Create a vocabulary
+
+First, collect all unique words from the sentences.
+
+Our vocabulary will be:
+['I', 'love', 'machine', 'learning', 'Python', 'is', 'powerful']
+
+
+
+Notice that:
+- I appears in two sentences, but it is included only once.
+- love appears in two sentences, but it is included only once.
+- Python appears in two sentences, but it is included only once.
+Every unique word gets its own position in the vocabulary.
+
+Step 2: Count word frequencies
+
+Now count how many times each vocabulary word appears in each sentence.
+Sentence	I	love	machine	learning	Python	is	powerful
+Sentence 1	1	1	1	1	0	0	0
+Sentence 2	1	1	0	0	1	0	0
+Sentence 3	0	0	0	0	1	1	1
+
+This is called a Document-Term Matrix (DTM).
+
+Let's understand the first row:
+
+Sentence 1:
+
+I love machine learning
+
+Its numerical representation is:
+[1, 1, 1, 1, 0, 0, 0]
+
+
+
+Why?
+Word	Frequency
+I	1
+love	1
+machine	1
+learning	1
+Python	0
+is	0
+powerful	0
+
+Similarly, Sentence 2 becomes:
+[1, 1, 0, 0, 1, 0, 0]
+
+
+
+Now our text has been converted into numerical data!
+3. Implement Bag of Words using Python
+Let's implement this using Scikit-learn.
+
+Step 1: Import CountVectorizer
+
+CountVectorizer is a Scikit-learn class used to convert text into numerical representations based on word
+frequency.
+from sklearn.feature_extraction.text import CountVectorizer
+
+
+
+Step 2: Create our dataset
+sentences = [    "I love machine learning",    "I love Python",    "Python is powerful"]
+
+
+
+Step 3: Create the Bag of Words model
+cv = CountVectorizer()
+
+
+
+Step 4: Fit and transform the text
+X = cv.fit_transform(sentences)
+
+
+
+Here, two important operations happen:
+- fit() learns the vocabulary from the dataset.
+- transform() converts each sentence into its word-frequency vector.
+fit_transform() performs both operations together.
+
+Step 5: Display the vocabulary
+print(cv.get_feature_names_out())
+
+
+
+Output:
+['is' 'learning' 'love' 'machine' 'powerful' 'python']
+
+
+
+Notice that Scikit-learn converts words to lowercase by default and sorts the vocabulary alphabetically.
+
+Step 6: Display the numerical representation
+print(X.toarray())
+
+
+
+Output:
+[    [0, 1, 1, 1, 0, 0],    [0, 0, 1, 0, 0, 1],    [1, 0, 0, 0, 1, 1]]
+
+
+
+Our text has now been converted into a numerical matrix.
+4. Let's understand another example: Word frequency
+Suppose we have the following sentences:
+sentences = [    "I love Python",    "I love Java",    "I love Python Python"]
+
+
+
+Our vocabulary will be:
+['I', 'love', 'Python', 'Java']
+
+
+
+The Document-Term Matrix will be:
+Sentence	I	love	Python	Java
+Sentence 1	1	1	1	0
+Sentence 2	1	1	0	1
+Sentence 3	1	1	2	0
+
+Notice Sentence 3:
+
+I love Python Python
+
+Python appears twice, so its frequency is 2.
+
+This is an important characteristic of Bag of Words: it counts word occurrences, not just whether a word exists.
+5. How can we use Bag of Words with Machine Learning?
+Now let's build a simple text classification example.
+
+Suppose we want to classify movie reviews as positive or negative.
+
+Our dataset:
+Movie review	Sentiment
+I love this movie	Positive
+This movie is amazing	Positive
+I hate this movie	Negative
+This movie is terrible	Negative
+
+We can use Bag of Words to convert these reviews into numbers and Logistic Regression to classify them.
+
+Complete Python example:
+from sklearn.feature_extraction.text import CountVectorizerfrom sklearn.linear_model import LogisticRegression#
+Datasetreviews = [    "I love this movie",    "This movie is amazing",    "I hate this movie",
+"This movie is terrible"]# Labelsy = [1, 1, 0, 0]
+# Convert text into numerical datacv = CountVectorizer()X = cv.fit_transform(reviews)
+# Train machine learning modelclassifier = LogisticRegression()classifier.fit(X, y)
+# New reviewnew_review = ["I love this amazing movie"]
+# Convert new review into numerical representationnew_X = cv.transform(new_review)
+# Predict sentimentprediction = classifier.predict(new_X)if prediction[0] == 1:
+print("Positive Review")else:
+print("Negative Review")
+
+
+
+Output:
+Positive Review
+
+
+What happened here?
+Movie Reviews (Text)
+
+"I love this movie"
+
+CountVectorizer
+
+Converts text into numerical features
+
+Logistic Regression
+
+Learns patterns from positive and negative reviews
+
+Prediction
+
+Positive or Negative
+
+
+One important point: When processing new reviews, we use transform() rather than fit_transform(). This ensures
+that we use the same vocabulary learned from the training dataset.
+6. Advantages of Bag of Words
+1. Simple and easy to understand.
+2. Easy to implement using Scikit-learn.
+3. Converts text into numerical data.
+4. Works well with traditional Machine Learning algorithms.
+5. Useful for spam detection, sentiment analysis, and text classification.
+7. Disadvantages of Bag of Words
+There are some important limitations.
+
+A. It ignores word order
+
+Consider these two sentences:
+- "I love Python"
+- "Python love I"
+Bag of Words produces the same numerical representation for both sentences because the word frequencies are
+identical.
+
+However, their grammatical structures are different.
+
+B. It does not understand context
+
+Consider:
+- "I like this movie."
+- "I don't like this movie."
+The second sentence has a negative meaning, but a basic Bag of Words representation simply records the presence
+of words. It does not inherently understand that "don't" reverses the meaning of "like".
+
+C. Large vocabulary
+
+Suppose you have 100,000 unique words in your dataset.
+
+Your feature matrix may contain 100,000 columns, even though most documents contain only a small fraction of
+those words.
+
+This can increase memory usage and computational cost.
+
+D. No semantic understanding
+
+Consider:
+- "I love cars."
+- "I like automobiles."
+Bag of Words treats cars and automobiles as two completely different words, even though their meanings are related.
+----------------------------------------------------------------------------------------------------------------
