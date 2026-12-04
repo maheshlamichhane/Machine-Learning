@@ -444,3 +444,455 @@ AI VS Machine Learning VS Deep Learning
 
    And remember: Machine Learning and Deep Learning are both subsets of AI.
    ------------------------------------------------------------------------------------------------------------
+
+1. What is a Neuron?
+-> A neuron is the smallest processing unit of a Neural Network.
+-> In the human brain, neurons receive signals, process them, and send signals to other neurons.
+-> Artificial Neural Networks work similarly. An artificial neuron:
+1. Receives input values.
+2. Assigns weights to those inputs.
+3. Adds a bias.
+4. Applies an activation function.
+5. Produces an output.
+
+
+Example: Predicting whether a student will pass an exam
+
+Suppose we have two inputs:
+- Hours studied = 5
+- Hours slept = 7
+Our artificial neuron receives these inputs.
+
+How an artificial neuron processes information
+
+Input values
+Hours studied = 5
+Hours slept = 7
+
+Weights and Bias
+Multiply inputs by weights and add bias
+
+Activation Function
+Decides the neuron's output
+
+Output
+Pass or Fail prediction
+
+
+Understanding weights and bias
+Weights: Determine how important each input is.
+
+For example:
+- Hours studied → Weight = 0.8
+- Hours slept → Weight = 0.2
+Here, studying has more influence on the prediction than sleeping.
+Bias: An additional value that helps the neuron adjust its output.
+The neuron calculates:
+\[
+z=(x_1w_1)+(x_2w_2)+b
+\]
+
+Where:
+- \(x_1,x_2\) = Input values
+- \(w_1,w_2\) = Weights
+- \(b\) = Bias
+
+
+Let's calculate:
+\[
+z=(5\times0.8)+(7\times0.2)+0.5
+\]
+
+\[
+z=5.9
+\]
+
+This value is passed to the activation function.
+
+Important: During training, the Neural Network adjusts weights and bias to improve its predictions.
+----------------------------------------------------------------------------------------------------------------
+
+
+What is an Activation Function?
+
+An activation function determines whether and how strongly a neuron should activate based on its calculated input.
+
+In simple words:
+
+It decides what output a neuron should produce.
+
+Why do we need it?
+
+Suppose we have a Neural Network containing 100 neurons.
+
+Without activation functions, the network would behave like a linear model, even with multiple layers.
+
+Activation functions introduce non-linearity, allowing Neural Networks to learn complex patterns.
+Common activation functions
+A. Sigmoid Function
+
+Sigmoid converts any input into a value between 0 and 1.
+\[
+f(x)=\frac{1}{1+e^{-x}}
+\]
+
+For example:
+Input	Output (approximately)
+-5	0.007
+0	0.5
+2	0.881
+5	0.993
+
+When predicting whether an email is spam:
+- Output = 0.9 → 90% predicted probability of spam.
+- Output = 0.1 → 10% predicted probability of spam.
+Common use
+ Binary classification output layer.
+
+B. ReLU (Rectified Linear Unit)
+
+ReLU is one of the most commonly used activation functions in hidden layers.
+
+Its formula is:
+\[
+f(x)=\max(0,x)
+\]
+
+It means:
+- If input is negative, output is 0.
+- If input is positive, output is the same input.
+Input	Output
+-5	0
+-2	0
+0	0
+3	3
+7	7
+
+Common use
+ Hidden layers.
+
+C. Tanh Function
+
+Tanh converts input values into a range between -1 and +1.
+\[
+f(x)=\tanh(x)
+\]
+
+Input	Output (approximately)
+-5	-1
+0	0
+2	0.964
+5	1
+
+It is similar to sigmoid, but its output includes negative values.
+Quick comparison
+Function	Output range	Common usage
+Sigmoid	0 to 1	Binary classification
+ReLU	0 to infinity	Hidden layers
+Tanh	-1 to +1	Some hidden layers
+
+----------------------------------------------------------------------------------------------------------------
+
+3. How do Neural Networks work? (Example)
+Let's understand this with a practical example.
+
+Problem: Predict whether a customer will purchase a product.
+
+Suppose we have the following inputs:
+- Customer age
+- Monthly income
+- Previous purchase history
+Our Neural Network contains three types of layers.
+
+There are three important layers:
+
+1. Input Layer
+
+Receives the input data.
+
+For example:
+- Age = 25
+- Income = 50,000
+- Previous purchases = 3
+2. Hidden Layer
+
+This is where most of the pattern processing happens.
+
+Neurons receive inputs, multiply them by weights, add biases, and apply activation functions.
+
+The network may learn patterns such as:
+- Customers with higher income purchase more frequently.
+- Customers with previous purchases are more likely to purchase again.
+- Age may have some influence on purchasing decisions.
+These are illustrative patterns, not predetermined rules.
+
+3. Output Layer
+
+Produces the final prediction.
+
+For example:
+\[
+Output=0.85
+\]
+
+If we interpret this as a purchase probability, the model predicts an 85% chance that the customer will purchase.
+What actually happens?
+The process is:
+1. Input data enters the network.
+2. Each neuron performs mathematical calculations.
+3. Activation functions process the calculated values.
+4. Information moves through hidden layers.
+5. The output layer produces a prediction.
+This process is called Forward Propagation.
+----------------------------------------------------------------------------------------------------------------
+
+4. How do Neural Networks learn?
+This is one of the most important concepts.
+
+Imagine teaching a child to recognize cats.
+
+You show the child thousands of pictures:
+- Picture 1 → Cat
+- Picture 2 → Dog
+- Picture 3 → Cat
+- Picture 4 → Dog
+Initially, the child may make mistakes.
+
+But after seeing many examples and receiving feedback, the child starts recognizing cats correctly.
+
+Neural Networks learn in a similar way.
+
+They learn by making predictions, measuring errors, and adjusting their weights and biases.
+Example
+Suppose we train a Neural Network to predict whether an email is spam.
+Email	Actual answer	Model prediction
+Email 1	Spam (1)	0.90
+Email 2	Not spam (0)	0.70
+Email 3	Spam (1)	0.40
+
+The network makes some incorrect predictions.
+
+For example:
+- Email 1: Correct prediction.
+- Email 2: Incorrect prediction.
+- Email 3: Incorrect prediction.
+Now the network needs to understand how wrong its predictions are.
+
+This is where the Loss Function comes in.
+What is a Loss Function?
+A Loss Function measures how far the model's prediction is from the actual answer.
+
+For example:
+- Actual value = 1
+- Predicted value = 0.9
+The error is relatively small.
+
+But:
+- Actual value = 1
+- Predicted value = 0.1
+The error is much larger.
+
+The network tries to minimize this loss.
+
+The overall learning process:
+1. Give training data
+
+2. Make predictions (Forward Propagation)
+
+3. Calculate prediction error (Loss Function)
+
+4. Calculate gradients (Backpropagation)
+
+5. Update weights (Gradient Descent)
+
+Repeat until the model learns sufficiently.
+
+Now let's understand Gradient Descent, Stochastic Gradient Descent, and Backpropagation individually.
+
+----------------------------------------------------------------------------------------------------------------
+
+5. What is Gradient Descent?
+Gradient Descent is an optimization algorithm used to minimize the loss (error) of a Machine Learning model.
+
+In simple words:
+
+It helps the Neural Network find better weights and biases to reduce prediction errors.
+
+Let's understand using a mountain example.
+
+Imagine you are standing on a mountain and want to reach the lowest point in a valley.
+
+You cannot see the entire mountain, but you can check the slope beneath your feet.
+
+You take small steps in the downhill direction.
+
+You repeat this until you reach a low point.
+
+Gradient Descent works similarly.
+- Mountain height = Loss (error).
+- Your current position = Current weights.
+- Downhill direction = Direction that reduces loss.
+- Step size = Learning rate.
+- Lowest point = Minimum loss.
+
+
+
+
+
+
+
+
+airoads.org
+
+
+Mathematical formula
+\[
+w_{new}=w_{old}-\alpha\frac{\partial L}{\partial w}
+\]
+
+Where:
+- \(w_{old}\) = Current weight.
+- \(w_{new}\) = Updated weight.
+- \(\alpha\) = Learning rate.
+- \(L\) = Loss function.
+- \(\frac{\partial L}{\partial w}\) = Gradient of loss with respect to weight.
+Let's understand with numbers.
+
+Suppose:
+- Current weight = 5
+- Learning rate = 0.1
+- Gradient = 2
+Then:
+\[
+w_{new}=5-(0.1\times2)
+\]
+
+\[
+w_{new}=4.8
+\]
+
+Our weight changes from 5 to 4.8.
+
+This adjustment is intended to reduce the loss.
+
+The network repeats this process until it finds better weights.
+What is Learning Rate?
+Learning rate determines how big a step the algorithm takes when updating weights.
+Learning rate	Meaning
+Too small	Learning becomes very slow
+Too large	May overshoot the minimum and fail to converge
+Appropriate	Can converge efficiently
+
+-------------------------------------------------------------------------------------------------------------
+
+6. What is Stochastic Gradient Descent (SGD)?
+To understand SGD, first understand the normal Gradient Descent approach.
+
+Suppose you have 10,000 training records.
+
+Batch Gradient Descent:
+- Takes all 10,000 records.
+- Calculates the overall loss and gradient.
+- Updates the weights once.
+It uses the entire dataset to calculate each update.
+
+Stochastic Gradient Descent:
+- Takes only one training record.
+- Calculates its loss and gradient.
+- Updates the weights immediately.
+- Moves to the next training record.
+This means it updates weights after every individual training example.
+--------------------------------------------------------------------------------------------------------
+7. What is Backpropagation?
+Backpropagation is an algorithm that calculates how much each weight contributes to the prediction error.
+
+In simple words:
+
+It works backward through the Neural Network to calculate gradients, helping the network understand how to adjust its weights to reduce errors.
+
+Let's understand with an example.
+
+Suppose we have a Neural Network:
+- Input = 5
+- Hidden layer = 2 neurons
+- Output = 1 neuron
+The network predicts:
+\[
+Predicted=0.3
+\]
+
+But the actual answer is:
+\[
+Actual=1
+\]
+
+There is an error.
+
+Now the network needs to determine which weights contributed to that error and how each weight should change.
+
+This is where Backpropagation is used.
+How Backpropagation works
+Input layer
+
+Input data
+
+Hidden layer
+
+Weights and activation functions
+
+Output layer
+
+Prediction = 0.3
+
+Calculate loss
+
+Actual = 1, Predicted = 0.3
+
+Backpropagation
+
+Calculate gradients backward through layers
+
+Update weights
+
+Optimizer uses gradients to adjust weights
+
+
+The process:
+1. Forward propagation calculates the prediction.
+2. The loss function calculates the error.
+3. Backpropagation calculates gradients using the chain rule of calculus.
+4. Gradient Descent uses those gradients to update weights.
+5. The process repeats.
+What is the Chain Rule?
+You might wonder how the network knows how much each weight contributes to the final error.
+
+It uses the chain rule from calculus.
+
+For example:
+\[
+x \rightarrow h \rightarrow y \rightarrow Loss
+\]
+
+The loss depends on the output, the output depends on the hidden neuron, and the hidden neuron depends on the input weight.
+
+The chain rule calculates how a change in that weight affects the final loss.
+
+This is how gradients are calculated throughout the network.
+
+
+
+
+--------------
+
+Training the ANN with stochastic gradient descent
+step1: Randomly initialise the weights to small numbers close to 0(but not 0)
+step2: input the first observation of your dataset in the input layer, each feature in one input node.
+step3: Forward propagation: from left to right, the neurons are activated in a way that the impact of each
+neuron's activation is limited by the weights. Propagate the activations until getting the predicted result y.
+step4: Compare the predicted result to the actual result. Measure the generated error.
+step5: Back-Propagation: from right to left, the error is back propagated. Update the weights according to how
+much they are responsible for the error. The learning rate decides by how much we update the weights.
+step6: Repeat step1 to step5 and update the weights after each observation(reinforcement learning). or Repeat
+Step1 to step5 but update the weights only after a batch of observation(Batch Learning)
+step7: when the while training set passed through the ANN, that makes an epoch. redo more epochs.
+
