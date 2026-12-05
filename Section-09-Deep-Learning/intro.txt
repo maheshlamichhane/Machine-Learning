@@ -896,3 +896,530 @@ step6: Repeat step1 to step5 and update the weights after each observation(reinf
 Step1 to step5 but update the weights only after a batch of observation(Batch Learning)
 step7: when the while training set passed through the ANN, that makes an epoch. redo more epochs.
 
+----------------------------------------------------------------------------------------------------------
+
+Convolutional Neural Network
+-> What we will learn in this section?
+i. What are convolutional neural networks?
+ii. Step 1 - Convolution Operation
+iii. Step 1(b) - ReLU Layer
+iv. Step 2 - Pooling
+v. Step 3 - Flattening
+vi. Step 4 - Full Connection
+vii. Summary
+viii. Extra: Softmax and cross-entropy
+
+
+
+Convolutional Neural Network (CNN) Explained in Simple Terms
+A Convolutional Neural Network (CNN) is a type of Deep Learning algorithm mainly used to recognize and understand images.
+
+For example, imagine you give a computer a picture of a cat.
+
+How does the computer know that the picture contains a cat?
+
+It needs to learn different features of the image, such as:
+- Edges and lines.
+- Shapes such as circles and curves.
+- Eyes, ears, nose, and mouth.
+- Finally, the complete structure of a cat.
+CNN performs this process automatically by learning features from images.
+
+Real-world applications of CNN:
+- Face recognition.
+- Self-driving cars.
+- Medical image analysis.
+- Object detection.
+- Handwriting recognition.
+- Image classification.
+Let's understand CNN step by step using an example of classifying images into Cat and Dog.
+
+1. What are Convolutional Neural Networks?
+Before CNN, let's understand a problem with ordinary Artificial Neural Networks (ANN).
+
+Suppose we have an image of 100 × 100 pixels.
+
+That means:
+\[
+100 \times 100 = 10,000 \text{ pixels}
+\]
+
+If it is a color image, each pixel contains three values (Red, Green, Blue).
+
+Therefore:
+\[
+10,000 \times 3 = 30,000 \text{ values}
+\]
+
+We could give these values to an ANN, but there are some problems:
+1. Too many input values.
+2. ANN doesn't naturally understand the spatial relationship between pixels.
+3. It doesn't automatically identify local image features efficiently.
+CNN solves these problems.
+
+Instead of looking at the entire image at once, CNN looks at small regions of the image and learns features.
+
+For example:
+- First, it identifies edges.
+- Then, it identifies shapes.
+- Then, it identifies objects using those shapes.
+Now let's understand how it works.
+
+
+
+2. Step 1 – Convolution Operation
+This is the most important operation in CNN.
+
+Convolution means scanning an image using a small matrix called a Filter (or Kernel) to identify specific features.
+
+Let's understand with an example.
+
+Imagine we have this image represented by numbers:
+Input image (simplified)
+1
+
+
+1
+
+
+0
+
+
+0
+
+
+0
+
+
+1
+
+
+1
+
+
+0
+
+
+0
+
+
+0
+
+
+0
+
+
+0
+
+
+1
+
+
+1
+
+
+0
+
+
+0
+
+
+0
+
+
+1
+
+
+1
+
+
+0
+
+
+0
+
+
+0
+
+
+0
+
+
+1
+
+
+1
+
+
+
+A simple 5 × 5 numerical image. Each number represents pixel intensity.
+
+Now CNN uses a small filter, for example, a 3 × 3 matrix.
+Filter / Kernel (3 × 3)
+-1
+
+
+0
+
+
+1
+
+
+-1
+
+
+0
+
+
+1
+
+
+-1
+
+
+0
+
+
+1
+
+
+
+This example filter can help detect vertical edges.
+
+What happens now?
+1. The filter is placed over the first 3 × 3 region of the image.
+2. Each image value is multiplied by the corresponding filter value.
+3. All multiplication results are added together.
+4. The filter moves to another position.
+5. The process repeats until the entire image has been scanned.
+This produces a new matrix called a Feature Map.
+
+Mathematically:
+\[
+\text{Output}=\sum(\text{Image region}\times\text{Filter})
+\]
+
+But why do we need filters?
+
+Different filters can detect different features:
+- Vertical edges.
+- Horizontal edges.
+- Diagonal edges.
+- Curves and textures.
+During training, CNN learns the useful filter values automatically.
+
+readmedium.com
+
+
+Remember: Convolution is basically scanning an image with small filters to extract important features.
+
+
+
+3. Step 1(b) – ReLU Layer
+After convolution, we apply an activation function called ReLU.
+
+ReLU stands for Rectified Linear Unit.
+
+Its formula is:
+\[
+f(x)=\max(0,x)
+\]
+
+What does this mean?
+- If the input is positive, keep it.
+- If the input is negative, convert it to zero.
+For example:
+Input	ReLU output
+-5	0
+-2	0
+0	0
+3	3
+8	8
+
+Imagine convolution produces this feature map:
+
+Before ReLU:
+\[
+\begin{bmatrix}
+-2 & 5 & -1\\
+3 & -4 & 7\\
+-6 & 2 & 1
+\end{bmatrix}
+\]
+
+After ReLU:
+\[
+\begin{bmatrix}
+0 & 5 & 0\\
+3 & 0 & 7\\
+0 & 2 & 1
+\end{bmatrix}
+\]
+
+Why do we use ReLU?
+
+It introduces non-linearity into the neural network, allowing it to learn complex patterns rather than
+behaving like a simple linear model.
+
+Remember our previous discussion about activation functions in ANN?
+
+ReLU is doing the same job here.
+
+
+4. Step 2 – Pooling
+After convolution and ReLU, we have a feature map.
+
+Now we want to reduce its size while keeping the important information.
+
+This is where Pooling comes in.
+
+Pooling reduces the dimensions of a feature map.
+
+There are two common types:
+1. Max Pooling.
+2. Average Pooling.
+Let's understand Max Pooling.
+
+Suppose we have this 4 × 4 feature map:
+\[
+\begin{bmatrix}
+1 & 3 & 2 & 4\\
+5 & 6 & 1 & 2\\
+7 & 2 & 8 & 3\\
+1 & 4 & 2 & 9
+\end{bmatrix}
+\]
+
+We apply a 2 × 2 Max Pooling filter.
+
+It takes the maximum value from each 2 × 2 region.
+
+Let's calculate:
+- First region: max(1, 3, 5, 6) = 6
+- Second region: max(2, 4, 1, 2) = 4
+- Third region: max(7, 2, 1, 4) = 7
+- Fourth region: max(8, 3, 2, 9) = 9
+
+
+Final output:
+\[
+\begin{bmatrix}
+6 & 4\\
+7 & 9
+\end{bmatrix}
+\]
+
+
+We have reduced the matrix from 4 × 4 to 2 × 2.
+
+Why do we need pooling?
+- Reduces the amount of data.
+- Reduces computational cost.
+- Keeps the strongest features.
+- Makes the model less sensitive to small changes in object position.
+Average Pooling works similarly, but instead of taking the maximum, it calculates the average.
+
+
+5. Step 3 – Flattening
+After convolution, ReLU, and pooling, we have a smaller feature map.
+
+But our next step is to connect these extracted features to a traditional neural network.
+
+A traditional fully connected neural network expects a one-dimensional input vector.
+
+Therefore, we use Flattening.
+
+Flattening converts a multi-dimensional matrix into a one-dimensional array.
+
+For example:
+
+Before flattening:
+
+For example:
+
+Before flattening:
+\[
+\begin{bmatrix}
+6 & 4\\
+7 & 9
+\end{bmatrix}
+\]
+
+After flattening:
+\[
+[6,4,7,9]
+\]
+
+That's it!
+
+We simply convert the matrix into a single row of values.
+
+Remember: Flattening doesn't perform any learning or feature extraction. It only changes the data structure.
+
+
+6. Step 4 – Full Connection
+Now comes the final important step.
+
+We have extracted important image features and converted them into a one-dimensional array.
+
+Now we send these values to a Fully Connected Neural Network.
+
+It works similarly to the ANN we discussed previously.
+
+For example, suppose we want to classify images into:
+- Cat
+- Dog
+The fully connected layer receives the extracted features and learns which combinations of features indicate a cat or a dog.
+
+Let's understand the process:
+1. The input features are passed to neurons.
+2. Neurons calculate weighted sums.
+3. Activation functions are applied.
+4. The network learns patterns using training.
+5. The final output predicts the image category.
+
+For example:
+Example prediction
+Cat
+85%
+
+
+
+Dog
+15%
+
+
+
+Predicted class: Cat
+
+The model predicts that the image is a cat because it has the highest predicted probability.
+
+
+
+7. Summary – How CNN works
+Let's put all the steps together.
+Input Image
+
+Cat or Dog image
+
+
+1. Convolution
+
+Extract features using filters
+
+
+2. ReLU
+
+Introduce non-linearity
+
+
+3. Pooling
+
+Reduce feature map dimensions
+
+
+4. Flattening
+
+Convert matrices into a 1D vector
+
+
+5. Fully Connected Layer
+
+Learn to classify extracted features
+
+
+Final Prediction
+
+Cat or Dog
+
+
+Step	Main purpose
+Convolution	Extract image features
+ReLU	Introduce non-linearity
+Pooling	Reduce dimensions
+Flattening	Convert matrix into vector
+Full Connection	Classify the image
+
+
+
+8. Extra – Softmax and Cross-Entropy
+These two concepts are important when training classification neural networks.
+
+Let's understand them separately.
+A. Softmax
+Suppose our neural network produces these raw output values (called logits):
+\[
+[2.0,\ 1.0,\ 0.1]
+\]
+
+These are not probabilities yet.
+
+Softmax converts these values into probabilities.
+
+For example:
+Class	Probability
+Cat	65.9%
+Dog	24.2%
+Rabbit	9.9%
+Total	100%
+
+The Softmax function is:
+\[
+P_i=\frac{e^{z_i}}{\sum_j e^{z_j}}
+\]
+
+Don't worry too much about the formula initially.
+
+Just remember:
+
+Softmax converts raw neural network outputs into probabilities that sum to 1 (100%).
+
+The class with the highest probability becomes the prediction.
+B. Cross-Entropy Loss
+Now imagine:
+
+We give our CNN an image of a cat.
+
+The actual answer is:
+
+Cat = 100%
+
+But our model predicts:
+- Cat = 20%
+- Dog = 70%
+- Rabbit = 10%
+The prediction is incorrect.
+
+How does the model know how wrong its prediction is?
+
+This is the job of the Loss Function.
+
+Cross-Entropy measures how far the predicted probabilities are from the actual correct answers.
+
+For a single correct class, its formula is:
+\[
+Loss=-\log(p_{\text{correct}})
+\]
+
+For example:
+Probability assigned to correct class	Cross-entropy loss (approx.)
+99%	0.010
+90%	0.105
+50%	0.693
+20%	1.609
+10%	2.303
+
+Notice something important:
+- When the model predicts correctly with high confidence, loss is low.
+- When the model predicts incorrectly with high confidence, loss is high.
+How does the model improve?
+
+This is where our previous topics come back:
+1. CNN makes a prediction.
+2. Softmax converts the outputs into probabilities.
+3. Cross-entropy calculates the prediction error.
+4. Backpropagation calculates gradients.
+5. Gradient descent updates the weights and filters.
+6. The model tries again with improved parameters.
+This process repeats over many training examples and epochs.
+
