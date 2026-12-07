@@ -108,4 +108,122 @@ reduction.
 
 
 2. Linear Discriminant Analysis(LDA)
+
+
+Linear Discriminant Analysis (LDA) is a supervised machine learning technique used for classification and
+dimensionality reduction.
+
+Its main goal is:
+Find the best directions (new features) that separate different classes as much as possible.
+
+Let's understand it step by step with a practical example.
+1. Why do we need LDA?
+Imagine you have a dataset containing information about students:
+Student	Study hours	Sleep hours	Result
+A	2	5	Fail
+B	3	6	Fail
+C	7	8	Pass
+D	8	7	Pass
+E	4	5	Fail
+F	9	8	Pass
+
+Here:
+- Study hours and sleep hours are input features (X).
+- Result (Pass or Fail) is the target class (Y).
+Suppose we have 100 input features and want to reduce them to just 2 or 3 features while preserving the
+separation between classes.
+
+This is where LDA helps.
+
+Unlike PCA, LDA uses the known class labels when finding the new features.
+2. How does LDA work?
+LDA tries to achieve two things:
+1. Maximize the distance between different classes.
+2. Minimize the spread of data points within the same class.
+Let's understand these two ideas.
+A. Between-class variance
+This measures how far apart the class averages (centroids) are.
+
+For example:
+- Average study hours for Fail = 3
+- Average study hours for Pass = 8
+The difference is 5 hours.
+
+LDA wants to find a direction where the class averages are far apart.
+B. Within-class variance
+This measures how spread out the data points are inside each class.
+
+Imagine the study hours for each class:
+- Fail: 2, 3, 4
+- Pass: 7, 8, 9
+Each group is tightly packed.
+
+That's good for classification because the groups are easy to distinguish.
+
+But imagine:
+- Fail: 2, 5, 8
+- Pass: 3, 6, 9
+The classes overlap more, making classification difficult.
+
+LDA tries to minimize this within-class spread.
+The main objective of LDA
+Between-class distance
+Maximize
+
+
+
+
+Keep different classes far apart.
+
+Within-class spread
+Minimize
+
+
+
+
+Keep points belonging to the same class close together.
+
+3. How does LDA reduce dimensions?
+Let's assume you have three input features:
+- X1 = Study hours
+- X2 = Sleep hours
+- X3 = Attendance percentage
+You have 1000 student records.
+
+Your dataset initially looks like this:
+Original dataset
+X1
+Study
+X2
+Sleep
+X3
+Attendance
+
+
+LDA transformation
+
+Uses the Pass/Fail labels to find useful directions
+
+
+LD1
+New feature 1
+LD2
+New feature 2
+
+Three original features become two new features.
+LDA creates new features called Linear Discriminants (LDs).
+
+For example, one discriminant might be a weighted combination:
+\[
+LD1 = 0.5X1 + 0.3X2 + 0.2X3
+\]
+
+These coefficients are illustrative, not actual learned values.
+
+Notice that LDA does not simply delete two original columns. It creates a new feature by combining information
+from the original columns.
+
+
+
+
 3. Kernel PCA
