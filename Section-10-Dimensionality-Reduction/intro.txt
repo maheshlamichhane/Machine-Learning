@@ -1,0 +1,111 @@
+Dimensionality Reduction
+-> Remember in part 3 classification, we worked with datasets composed of only two independent variables. we did
+for two reasons:
+i. Because we needed two dimension to visualize better how machine learning models worked(by plotting the
+prediction regions and the prediction boundary for each model).
+ii. Because whatever is the original number of our independent variables, we can often end up with two independent
+variables by applying an appropriate dimensionality reduction technique.
+
+-> There are two types of Dimensionality Reduction techniques.
+i. Feature Selection
+ii. Feature Extraction
+
+Feature Selection
+-> Feature Selection techniques are backward elimination,forward selection,bidirectional elimination,score
+comparison and more. we covered these techniques in Part 2 - Regression.
+-> In this part we will cover the following Feature Extraction techniques
+
+
+
+1. Principal Component Analysis
+-> Noise filtering
+-> Visualization
+-> Feature Extraction
+-> Stock market predictions
+-> Gene data analysis
+
+-> Principal Component Analysis (PCA) is an unsupervised machine learning technique used for dimensionality
+reduction.
+
+   In simple words:
+
+   PCA helps us reduce the number of features (columns) in a dataset while preserving as much important
+   information as possible.
+
+   Let's understand it step by step.
+   1. Why do we need PCA?
+   Imagine you have a dataset containing information about customers.
+   Customer	Age	Salary	Spending	Savings
+   A	25	30K	20K	10K
+   B	30	40K	25K	15K
+   C	35	50K	35K	15K
+   D	40	60K	40K	20K
+
+   Here, we have four independent variables:
+   - Age
+   - Salary
+   - Spending
+   - Savings
+   Suppose we have 100 features instead of four.
+
+   Working with 100 features can create several problems:
+   1. More computational cost.
+   2. More complex machine learning models.
+   3. Difficult data visualization.
+   4. Some features may contain similar or redundant information.
+   5. High-dimensional data can make learning more difficult.
+   PCA solves this problem by transforming the original features into a smaller number of new features called Principal Components.
+
+   For example:
+   Original Dataset:
+
+   Age
+   Salary
+   Spending
+   Savings
+          |
+          v
+         PCA
+          |
+          v
+   Reduced Dataset:
+
+   Principal Component 1
+   Principal Component 2
+
+
+   Instead of working with four original features, we might work with only two principal components.
+   2. What is a Principal Component?
+   This is the most important concept in PCA.
+
+   A Principal Component (PC) is a new feature created by combining the original features.
+
+   For example:
+
+   Suppose we have two features:
+   - Age
+   - Salary
+   PCA creates a new feature using a mathematical combination of both:
+   \[
+   PC_1 = 0.7(Age) + 0.7(Salary)
+   \]
+
+   This is just an illustrative example, not a calculated PCA result.
+
+   Similarly, another component might be:
+   \[
+   PC_2 = 0.7(Age) - 0.7(Salary)
+   \]
+
+   The important thing is:
+   - PC1 captures the maximum possible variance.
+   - PC2 captures the maximum remaining variance, subject to being perpendicular (uncorrelated) to PC1.
+   - PC3 captures the maximum remaining variance after PC1 and PC2, and so on.
+   Variance means how much the data points are spread out.
+
+   PCA tries to preserve directions in which the data varies the most.
+
+
+
+2. Linear Discriminant Analysis(LDA)
+3. Kernel PCA
