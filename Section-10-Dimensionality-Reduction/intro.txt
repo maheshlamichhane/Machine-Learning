@@ -227,3 +227,20 @@ from the original columns.
 
 
 3. Kernel PCA
+
+Kernel PCA is an unsupervised dimensionality reduction algorithm. It is an advanced version of traditional PCA that can reduce dimensions even when the data has complex, non-linear relationships.
+
+Let's understand it step by step.
+1. First, what problem does Kernel PCA solve?
+Imagine you have a dataset with two features:
+- X1 = Customer age
+- X2 = Customer spending behavior
+You want to reduce these two features into one feature.
+
+Traditional PCA tries to find a straight line (a linear direction) that captures the maximum variance in the data.
+
+However, what if your data follows a circular or curved pattern?
+
+Traditional PCA struggles with such patterns because it only considers linear combinations of the original features.
+
+Kernel PCA solves this problem by capturing non-linear relationships.
