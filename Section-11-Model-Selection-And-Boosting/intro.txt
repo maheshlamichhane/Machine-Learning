@@ -1,0 +1,456 @@
+Model Selection & Boosting
+-> After we built our Machine Learning models, some questions remained unanswered:
+i. How to deal with the bias variance tradeoffs when building a model and evaluating its performance.
+ii. How to choose the optimal values for the hyperparameters(the parameters that are not learned)?
+iii. How to find the most appropriate machine learning model for my business problem??
+-> In this part we will answer these questions thank to Model selection techniques including:
+i. K-Fold Cross Validation
+ii. Grid Search
+-> Eventually we will finish this course by a last bonus section included in this part, dedicated to one of the
+most powerful machine learning model, that has become more and more popular: XGBoost.
+
+
+
+K-Fold Cross-Validation Explained Simply
+K-Fold Cross-Validation is a technique used in Machine Learning to evaluate how well a model performs on unseen
+data.
+
+It helps us understand whether our model performs consistently or whether it performs well only on a particular
+train-test split.
+
+Let's understand it with a simple example.
+1. Why do we need K-Fold Cross-Validation?
+Suppose you have a dataset containing 100 student records.
+
+You want to build a Machine Learning model to predict whether a student will pass or fail.
+
+Normally, you split your dataset into:
+- 80 records → Training data
+- 20 records → Testing data
+You train your model using 80 records and evaluate it using the remaining 20.
+
+Imagine you get 90% accuracy.
+
+But what if those 20 testing records were particularly easy to predict?
+
+What if you selected a different 20 records and got only 70% accuracy?
+
+This means your model's performance depends on which records happened to be selected for testing.
+
+K-Fold Cross-Validation solves this problem by testing the model multiple times using different portions of the
+dataset.
+2. How does K-Fold Cross-Validation work?
+Suppose you have 100 records and choose:
+\[
+K=5
+\]
+
+This means we divide the entire dataset into 5 equal parts, called folds.
+
+Each fold contains:
+\[
+100/5=20 \text{ records}
+\]
+
+Dataset divided into 5 folds
+Fold 1
+20
+Records
+
+Fold 2
+20
+Records
+
+Fold 3
+20
+Records
+
+Fold 4
+20
+Records
+
+Fold 5
+20
+Records
+
+
+Each fold contains 20 records.
+
+5 rounds of training and testing
+Round 1
+F1
+
+Test
+
+F2
+
+Train
+
+F3
+
+Train
+
+F4
+
+Train
+
+F5
+
+Train
+
+
+
+Round 2
+F1
+
+Train
+
+F2
+
+Test
+
+F3
+
+Train
+
+F4
+
+Train
+
+F5
+
+Train
+
+
+
+Round 3
+F1
+
+Train
+
+F2
+
+Train
+
+F3
+
+Test
+
+F4
+
+Train
+
+F5
+
+Train
+
+
+
+Round 4
+F1
+
+Train
+
+F2
+
+Train
+
+F3
+
+Train
+
+F4
+
+Test
+
+F5
+
+Train
+
+
+
+Round 5
+F1
+
+Train
+
+F2
+
+Train
+
+F3
+
+Train
+
+F4
+
+Train
+
+F5
+
+Test
+
+
+
+
+Testing data (20 records)
+Training data (80 records)
+
+Now let's understand each round.
+Round	Training data	Testing data
+1	Fold 2, 3, 4, 5	Fold 1
+2	Fold 1, 3, 4, 5	Fold 2
+3	Fold 1, 2, 4, 5	Fold 3
+4	Fold 1, 2, 3, 5	Fold 4
+5	Fold 1, 2, 3, 4	Fold 5
+
+Notice something important:
+- Every record gets an opportunity to be testing data.
+- Every record is used for training in the other four rounds.
+- Each round trains a new model from scratch.
+3. How do we calculate the final accuracy?
+Suppose we get these results:
+Round	Accuracy
+1	90%
+2	85%
+3	80%
+4	95%
+5	90%
+
+Now calculate the average accuracy:
+\[
+Accuracy = \frac{90+85+80+95+90}{5}
+\]
+
+\[
+\boxed{Accuracy=88\%}
+\]
+
+So, instead of relying on just one testing result, we get an average performance of 88%.
+
+This gives us a more reliable estimate of how our model might perform on unseen data.
+
+
+
+
+Bias-Variance Tradeoff in Machine Learning Explained Simply
+Bias-Variance Tradeoff is one of the most important concepts in Machine Learning.
+
+It explains why a Machine Learning model sometimes performs poorly on training data, sometimes performs poorly on testing data, and how to find the right balance.
+
+Let's understand it with a simple example.
+1. First, understand Bias and Variance
+Imagine you are building a Machine Learning model to predict house prices based on:
+- House size
+- Number of bedrooms
+- Location
+- Age of the house
+You train your model using historical house-price data.
+
+There are two common problems:
+- High Bias: Your model is too simple to understand the actual patterns in the data.
+- High Variance: Your model learns the training data too closely, including noise and unnecessary details.
+Let's understand each one.
+
+
+2. What is Bias?
+Bias is the error caused by making overly simple assumptions about the relationship between input features and output predictions.
+
+Imagine the actual relationship between house size and price is curved (non-linear).
+
+But you use Linear Regression, which tries to fit a straight line.
+
+Your model cannot capture the actual relationship.
+
+For example:
+House size	Actual price	Predicted price
+500 sq ft	20 lakh	35 lakh
+1000 sq ft	35 lakh	45 lakh
+1500 sq ft	70 lakh	55 lakh
+2000 sq ft	120 lakh	65 lakh
+
+The predictions are far from the actual prices.
+
+This is called High Bias.
+
+Characteristics of high bias:
+- Model is too simple.
+- It cannot learn important patterns.
+- Training error is high.
+- Testing error is also generally high.
+- This problem is called Underfitting.
+Example: Using a straight line to predict data that follows a complex curve.
+
+
+3. What is Variance?
+Variance measures how sensitive a model's predictions are to changes in the training dataset.
+
+Imagine you use a very complex model, such as a Decision Tree with unlimited depth.
+
+It learns almost everything from the training data.
+
+Even small changes in the training dataset can produce a very different model.
+
+
+For example:
+
+Your training dataset contains these records:
+House size	Actual price
+500 sq ft	20 lakh
+1000 sq ft	35 lakh
+1500 sq ft	70 lakh
+2000 sq ft	120 lakh
+
+Your model learns these exact records, including random noise.
+
+It might achieve 100% training accuracy, but when you provide a new house size, its prediction may be very inaccurate.
+
+This is called High Variance.
+
+Characteristics of high variance:
+- Model is too complex.
+- It memorizes training data.
+- Training error is very low.
+- Testing error is high.
+- This problem is called Overfitting.
+
+
+
+5. What is Bias-Variance Tradeoff?
+Now comes the most important part.
+
+We know:
+- High Bias means the model is too simple.
+- High Variance means the model is too complex.
+We want to build a model that is neither too simple nor too complex.
+
+We want a model that learns the actual patterns and also performs well on unseen data.
+
+This is called the Bias-Variance Tradeoff.
+
+
+- X-axis: Model complexity.
+- Y-axis: Prediction error.
+As model complexity increases:
+1. Bias generally decreases because the model can learn more complex patterns.
+2. Variance generally increases because the model becomes more sensitive to training data.
+3. Testing error often decreases initially, reaches a minimum, and then increases.
+Our goal is to find the model complexity where testing error is lowest.
+
+That is the sweet spot!
+
+6. Mathematical Understanding
+The expected prediction error can be decomposed into:
+\[
+\text{Expected Error} =
+\text{Bias}^2 + \text{Variance} + \text{Irreducible Error}
+\]
+
+Let's understand each term.
+Term	Meaning
+Bias²	Error from overly simple assumptions
+Variance	Error from sensitivity to training data
+Irreducible Error	Random noise that cannot be eliminated
+
+Important: This is a theoretical decomposition under common assumptions, such as squared-error regression.
+
+We cannot eliminate all prediction errors because real-world data contains randomness.
+
+
+
+
+
+
+
+
+
+
+
+Grid Search in Machine Learning Explained Simply
+Grid Search is a technique used in Machine Learning to find the best combination of hyperparameters for a model.
+
+Let's first understand why we need it, then see how it works with a practical example using Python.
+1. What are Hyperparameters?
+Before understanding Grid Search, we need to understand the difference between Parameters and Hyperparameters.
+
+Parameters: Values that a Machine Learning model learns automatically during training.
+
+For example, in Linear Regression:
+\[
+y = wx + b
+\]
+
+- \(w\) = Weight learned by the model.
+- \(b\) = Bias learned by the model.
+Hyperparameters: Values that we specify before training the model. They control how the model learns.
+
+For example, in a Decision Tree:
+- max_depth
+- min_samples_split
+- min_samples_leaf
+We need to choose suitable hyperparameters to get better model performance.
+
+But how do we know which values are best?
+
+But how do we know which values are best?
+
+This is where Grid Search comes in.
+2. What is Grid Search?
+Imagine you are building a Decision Tree Classification model.
+
+It has two hyperparameters:
+1. max_depth: Maximum depth of the tree.
+2. min_samples_split: Minimum number of samples required to split a node.
+You want to find the best combination.
+
+Suppose you want to test these values:
+
+max_depth:
+[2, 3, 5, 10]
+
+min_samples_split:
+[2, 5, 10]
+
+
+Grid Search automatically tests every possible combination.
+All possible combinations
+max_depth	min_samples_split
+2	2
+2	5
+2	10
+3	2
+3	5
+3	10
+5	2
+5	5
+5	10
+10	2
+10	5
+10	10
+
+
+Total combinations
+12
+
+4 max_depth values × 3 min_samples_split values = 12 combinations.
+
+Grid Search trains and evaluates the model using all 12 combinations and identifies the best-performing
+combination according to the selected evaluation metric.
+
+For example:
+max_depth	min_samples_split	Accuracy
+2	2	75%
+2	5	73%
+3	2	82%
+3	5	85%
+5	2	89%
+5	5	92%
+10	2	84%
+10	5	86%
+
+Here, Grid Search would select:
+
+max_depth = 5
+min_samples_split = 5
+
+Because this combination gives the highest accuracy in our example.
