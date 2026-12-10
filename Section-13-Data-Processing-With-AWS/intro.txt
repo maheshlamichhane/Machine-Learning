@@ -1,0 +1,214 @@
+Data Processing with AWS
+-> In this part we will cover
+i. Data types: Apache Parquet,JSON,CSV,Apache ORC, Apache Avro, RecordIO
+ii. Data Preparation for ML with S3
+iii. ETL with AWS Glue
+iv. ETL with AWS Glue
+v. Data Wrangling with AWS Glue DataBrew - Part 1
+vi. Data Wrangling with AWS Glue DataBrew - Part 2
+vii. Data Wrangling with SageMaker Data Wrangler - Part 1
+viii. Data Wrangling with SageMaker Data Wrangler - Part 2
+ix. Feature Engineering
+x. Feature Engineering with SageMaker
+
+
+Types Of Data:
+->
+
+1. Structured Data
+   Structured data is data organized in a predefined format, usually rows and columns.
+
+   Think of an Excel spreadsheet or a database table.
+
+   For example, imagine you have a customer database:
+   Customer ID	Age	Salary	Purchased
+   1	22	20000	No
+   2	25	30000	No
+   3	35	60000	Yes
+   4	45	80000	Yes
+
+   Here:
+   - Each row represents one customer.
+   - Each column represents a particular feature.
+   - Every column has a defined meaning.
+   This is structured data.
+
+   Real-world examples:
+   - MySQL databases.
+   - PostgreSQL databases.
+   - Excel spreadsheets.
+   - Banking transaction records.
+   - Employee records.
+   - Customer information.
+   For example, in your banking applications, transaction records containing transaction ID, amount, date,
+   account number and status are structured data.
+   2. Unstructured Data
+   Unstructured data is data that does not follow a predefined tabular structure with fixed columns and rows.
+
+
+
+
+   For example:
+
+   Images
+   Photos, scanned documents, medical images and satellite images.
+
+   Audio
+   Voice recordings, music, conversations and podcasts.
+
+
+   Videos
+   CCTV recordings, YouTube videos and movie recordings.
+
+   Text
+   Emails, social media comments, documents and customer feedback.
+
+
+
+   For example, consider these customer reviews:
+   Customer 1: The banking application is excellent.
+
+   Customer 2: The transaction process is very slow.
+
+   Customer 3: I love the new mobile banking features.
+
+
+   These are unstructured text data because they don't follow a predefined tabular schema.
+
+   However, we can process this text using Natural Language Processing (NLP) and convert it into numerical
+   features for machine learning.
+
+   Important: Unstructured doesn't mean that the data has no information. It simply means that the data doesn't
+   follow a fixed tabular structure.
+   3. Labeled Data
+   Now let's move to the second classification.
+
+   Labeled data means data that contains both input information (features) and the correct answer
+   (label or target).
+
+   Let's understand with a customer purchase prediction example.
+   Age	Salary	Purchased
+   22	20000	No
+   25	30000	No
+   35	60000	Yes
+   45	80000	Yes
+
+   Here:
+   - Age = Input feature.
+   - Salary = Input feature.
+   - Purchased = Label (correct answer).
+   Why is it called labeled data?
+
+   Because we already know whether each customer purchased the product or not.
+
+   We can use this data to train a supervised machine learning model.
+
+   For example:
+   1. Give the model age and salary.
+   2. The model learns patterns from previous customers.
+   3. It learns the relationship between age, salary and purchasing behavior.
+   4. We give it a new customer's age and salary.
+   5. It predicts whether the new customer will purchase the product.
+   This is called Supervised Learning.
+
+   Other examples:
+   - Email data labeled as Spam or Not Spam.
+   - Images labeled as Cat or Dog.
+   - Transactions labeled as Fraud or Not Fraud.
+   - House information labeled with actual house prices.
+   4. Unlabeled Data
+   Unlabeled data means data that contains input information but does not contain the correct answer or target
+   label.
+
+   Consider this dataset:
+   Customer ID	Age	Salary
+   1	22	20000
+   2	25	30000
+   3	35	60000
+   4	45	80000
+
+   Notice something?
+
+   We have age and salary, but we don't know whether customers purchased anything.
+
+   There is no Purchased column.
+
+   This is unlabeled data.
+
+   So what can we do with it?
+
+   We can use an unsupervised machine learning algorithm such as K-Means clustering.
+
+   For example, K-Means might discover groups like:
+   - Group 1: Young customers with lower salaries.
+   - Group 2: Middle-aged customers with medium salaries.
+   - Group 3: Older customers with higher salaries.
+   The algorithm discovers patterns without being given the correct group labels.
+
+   This is called Unsupervised Learning.
+
+   Other examples:
+   - Grouping customers based on purchasing behavior.
+   - Finding similar news articles.
+   - Grouping similar products.
+   - Discovering patterns in banking transactions.
+   5. Difference between all four
+   Concept	Meaning	Example
+   Structured	Organized in rows and columns	SQL database
+   Unstructured	No predefined tabular structure	Images, videos, text
+   Labeled	Contains correct output/answer	Age, Salary, Purchased
+   Unlabeled	Does not contain correct output/answer	Age, Salary only
+
+   6. Very important: How are they related?
+   You might be thinking that structured data always means labeled data and unstructured data always means
+   unlabeled data.
+
+   That is incorrect!
+
+   They are independent concepts.
+
+   Let's look at all four combinations:
+   1. Structured + Labeled
+
+   Customer purchase database
+   Age	Salary	Purchased
+   25	30000	No
+   35	60000	Yes
+
+   Tabular data with known answers.
+
+
+   2. Structured + Unlabeled
+
+   Customer database without purchase information
+   Age	Salary
+   25	30000
+   35	60000
+
+   Tabular data without known answers.
+
+
+   3. Unstructured + Labeled
+
+   Image classification dataset
+
+
+   Image 1
+
+   Label: Dog
+
+
+   Image 2
+
+   Label: Cat
+
+
+   Images with known labels.
+
+
+   4. Unstructured + Unlabeled
+
+   Collection of customer feedback
+   The application is excellent.
+   Transaction takes too long.
+   Very good customer support.
